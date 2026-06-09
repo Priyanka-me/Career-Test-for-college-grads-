@@ -1,0 +1,1549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tizzle Career Assessment | Priyanka Barge</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --deep: #1a1035;
+    --brand: #6c3fc5;
+    --brand-light: #9b6ee8;
+    --accent: #f4a832;
+    --cream: #fdf9f3;
+    --card-bg: #ffffff;
+    --text: #1a1035;
+    --muted: #7a6e8a;
+    --border: #e5dff5;
+    --success: #1a7f5a;
+    --radius: 14px;
+    --shadow: 0 4px 24px rgba(108,63,197,0.10);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.6;
+  }
+
+  /* ── Header ── */
+  .header {
+    background: var(--deep);
+    color: #fff;
+    padding: 40px 24px 36px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 50% -10%, rgba(108,63,197,0.5) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .header-eyebrow {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 12px;
+  }
+  .header h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(28px, 6vw, 48px);
+    font-weight: 400;
+    line-height: 1.15;
+    margin-bottom: 14px;
+    position: relative;
+  }
+  .header p {
+    font-size: 16px;
+    color: rgba(255,255,255,0.7);
+    max-width: 520px;
+    margin: 0 auto 20px;
+    position: relative;
+  }
+  .header-meta {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    flex-wrap: wrap;
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+    position: relative;
+  }
+  .header-meta span { display: flex; align-items: center; gap: 6px; }
+
+  /* ── Progress ── */
+  .progress-wrap {
+    background: var(--deep);
+    padding: 0 24px 24px;
+  }
+  .progress-bar-track {
+    max-width: 700px;
+    margin: 0 auto;
+    background: rgba(255,255,255,0.12);
+    height: 4px;
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .progress-bar-fill {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 99px;
+    transition: width 0.5s ease;
+    width: 0%;
+  }
+  .progress-label {
+    text-align: right;
+    max-width: 700px;
+    margin: 6px auto 0;
+    font-size: 12px;
+    color: rgba(255,255,255,0.45);
+  }
+
+  /* ── Main container ── */
+  .container {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 32px 20px 60px;
+  }
+
+  /* ── Section cards ── */
+  .section-card {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    margin-bottom: 24px;
+    overflow: hidden;
+    display: none;
+  }
+  .section-card.active { display: block; }
+
+  .section-header {
+    padding: 24px 28px 18px;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-tag {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    color: var(--brand);
+    margin-bottom: 6px;
+  }
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px;
+    font-weight: 400;
+    color: var(--deep);
+  }
+  .section-desc {
+    font-size: 14px;
+    color: var(--muted);
+    margin-top: 6px;
+  }
+
+  .questions-wrap { padding: 20px 28px 24px; }
+
+  /* ── Question block ── */
+  .question-block { margin-bottom: 28px; }
+  .question-block:last-child { margin-bottom: 0; }
+
+  .question-text {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 12px;
+    line-height: 1.5;
+  }
+  .question-num {
+    display: inline-block;
+    background: var(--brand);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 600;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    text-align: center;
+    line-height: 22px;
+    margin-right: 8px;
+    vertical-align: middle;
+  }
+
+  /* ── Options ── */
+  .options-grid {
+    display: grid;
+    gap: 8px;
+  }
+  .options-grid.cols-2 { grid-template-columns: 1fr 1fr; }
+  .options-grid.cols-1 { grid-template-columns: 1fr; }
+
+  .option-label {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 12px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: border-color 0.18s, background 0.18s;
+    font-size: 14px;
+    color: var(--text);
+    line-height: 1.45;
+    background: #fff;
+  }
+  .option-label:hover {
+    border-color: var(--brand-light);
+    background: #f8f4ff;
+  }
+  .option-label input[type="radio"] {
+    width: 16px;
+    height: 16px;
+    min-width: 16px;
+    accent-color: var(--brand);
+    margin-top: 2px;
+    cursor: pointer;
+  }
+  .option-label.selected {
+    border-color: var(--brand);
+    background: #f3eeff;
+    font-weight: 500;
+  }
+
+  /* Scale options */
+  .scale-wrap { width: 100%; }
+  .scale-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .scale-options {
+    display: flex;
+    gap: 6px;
+  }
+  .scale-opt {
+    flex: 1;
+    text-align: center;
+  }
+  .scale-opt input[type="radio"] { display: none; }
+  .scale-opt label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 40px;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--muted);
+    transition: all 0.18s;
+    background: #fff;
+  }
+  .scale-opt input:checked + label {
+    background: var(--brand);
+    border-color: var(--brand);
+    color: #fff;
+  }
+  .scale-opt label:hover {
+    border-color: var(--brand-light);
+    background: #f8f4ff;
+    color: var(--brand);
+  }
+
+  /* ── Nav buttons ── */
+  .nav-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 28px;
+    border-top: 1px solid var(--border);
+    gap: 12px;
+  }
+  .btn {
+    padding: 12px 28px;
+    border-radius: 99px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    border: none;
+    transition: all 0.2s;
+    text-decoration: none;
+  }
+  .btn-primary {
+    background: var(--brand);
+    color: #fff;
+  }
+  .btn-primary:hover { background: #5730a8; transform: translateY(-1px); }
+  .btn-secondary {
+    background: transparent;
+    color: var(--muted);
+    border: 1.5px solid var(--border);
+  }
+  .btn-secondary:hover { border-color: var(--brand-light); color: var(--brand); }
+  .btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    transform: none;
+  }
+  .btn-submit {
+    background: linear-gradient(135deg, var(--brand) 0%, var(--brand-light) 100%);
+    color: #fff;
+    font-size: 16px;
+    padding: 14px 36px;
+  }
+
+  /* ── User info form ── */
+  .info-form { padding: 28px; }
+  .form-group { margin-bottom: 20px; }
+  .form-label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 7px;
+    letter-spacing: 0.3px;
+  }
+  .form-label span { color: var(--brand); }
+  .form-input {
+    width: 100%;
+    padding: 12px 16px;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    color: var(--text);
+    background: #fff;
+    outline: none;
+    transition: border-color 0.18s;
+  }
+  .form-input:focus { border-color: var(--brand); }
+  .form-input::placeholder { color: #bbb; }
+
+  /* ── Thank you screen ── */
+  #thankyou-screen {
+    display: none;
+    text-align: center;
+    padding: 60px 24px;
+    max-width: 560px;
+    margin: 0 auto;
+  }
+  .ty-icon {
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(135deg, #1a7f5a, #2dd4a0);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 28px;
+    font-size: 36px;
+  }
+  .ty-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 32px;
+    font-weight: 400;
+    color: var(--deep);
+    margin-bottom: 14px;
+  }
+  .ty-body {
+    font-size: 16px;
+    color: var(--muted);
+    line-height: 1.7;
+    margin-bottom: 28px;
+  }
+  .ty-contact {
+    background: var(--deep);
+    color: #fff;
+    border-radius: var(--radius);
+    padding: 24px 28px;
+    margin-top: 10px;
+  }
+  .ty-contact p { font-size: 14px; color: rgba(255,255,255,0.65); margin-bottom: 6px; }
+  .ty-contact strong {
+    font-size: 18px;
+    font-family: 'DM Serif Display', serif;
+    font-weight: 400;
+  }
+  .ty-contact .wa {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 12px;
+    background: #25d366;
+    color: #fff;
+    padding: 10px 20px;
+    border-radius: 99px;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 15px;
+    transition: background 0.2s;
+  }
+  .ty-contact .wa:hover { background: #1ebc58; }
+
+  /* ── Error ── */
+  .error-msg {
+    color: #c0392b;
+    font-size: 13px;
+    margin-top: 6px;
+    display: none;
+  }
+  .section-error {
+    background: #fff0ee;
+    border: 1px solid #f5c6c2;
+    color: #c0392b;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 13px;
+    margin: 0 28px 16px;
+    display: none;
+  }
+
+  /* ── Submitting overlay ── */
+  #submitting-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(26,16,53,0.7);
+    z-index: 999;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 16px;
+    color: #fff;
+    font-size: 16px;
+    font-family: 'DM Sans', sans-serif;
+  }
+  #submitting-overlay.show { display: flex; }
+  .spinner {
+    width: 44px;
+    height: 44px;
+    border: 3px solid rgba(255,255,255,0.2);
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  @media (max-width: 560px) {
+    .options-grid.cols-2 { grid-template-columns: 1fr; }
+    .nav-row { padding: 16px 20px; }
+    .questions-wrap { padding: 16px 20px 20px; }
+    .section-header { padding: 20px 20px 14px; }
+    .info-form { padding: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-eyebrow">Tizzle by Priyanka Barge</div>
+  <h1>Career Discovery Assessment</h1>
+  <p>40 questions · 5 dimensions · Personalised career guidance for college students</p>
+  <div class="header-meta">
+    <span>⏱ 12–15 minutes</span>
+    <span>📊 Psychometric analysis</span>
+    <span>🎓 For degree students</span>
+  </div>
+</div>
+<div class="progress-wrap">
+  <div class="progress-bar-track"><div class="progress-bar-fill" id="progress-fill"></div></div>
+  <div class="progress-label" id="progress-label">Section 0 of 6</div>
+</div>
+
+<div class="container">
+
+  <!-- ═══ SECTION 0: User Info ═══ -->
+  <div class="section-card active" id="section-0">
+    <div class="section-header">
+      <div class="section-tag">Before we begin</div>
+      <div class="section-title">Tell us about yourself</div>
+      <div class="section-desc">Your details are safe and will only be used to send your personalised report.</div>
+    </div>
+    <div class="info-form">
+      <div class="form-group">
+        <label class="form-label" for="f-name">Full name <span>*</span></label>
+        <input class="form-input" id="f-name" type="text" placeholder="e.g. Anika Sharma" required>
+        <div class="error-msg" id="err-name">Please enter your full name.</div>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="f-degree">Degree / Course pursuing <span>*</span></label>
+        <input class="form-input" id="f-degree" type="text" placeholder="e.g. B.Com, B.Tech Computer Science, BA Psychology">
+        <div class="error-msg" id="err-degree">Please enter your degree.</div>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="f-wa">WhatsApp number <span>*</span></label>
+        <input class="form-input" id="f-wa" type="tel" placeholder="10-digit mobile number" maxlength="10">
+        <div class="error-msg" id="err-wa">Please enter a valid 10-digit WhatsApp number.</div>
+      </div>
+    </div>
+    <div class="nav-row" style="justify-content:flex-end;">
+      <button class="btn btn-primary" onclick="startTest()">Begin Assessment →</button>
+    </div>
+  </div>
+
+  <!-- ═══ SECTION 1: Personality Type ═══ -->
+  <div class="section-card" id="section-1">
+    <div class="section-header">
+      <div class="section-tag">Section 1 of 5 · Personality Type</div>
+      <div class="section-title">How you see and engage with the world</div>
+      <div class="section-desc">Choose the option that feels most like you — there are no right or wrong answers.</div>
+    </div>
+    <div class="section-error" id="err-s1">Please answer all questions before continuing.</div>
+    <div class="questions-wrap">
+
+      <div class="question-block">
+        <div class="question-text"><span class="question-num">1</span>When you have free time, you usually prefer to:</div>
+        <div class="options-grid cols-1">
+          <label class="option-label"><input type="radio" name="q1" value="E"> Spend time with friends or meet new people</label>
+          <label class="option-label"><input type="radio" name="q1" value="I"> Spend time alone doing something you enjoy</label>
+          <label class="option-label"><input type="radio" name="q1" value="E"> Join a group activity or event</label>
+          <label class="option-label"><input type="radio" name="q1" value="I"> Read, reflect or work on a personal project</label>
+        </div>
+      </div>
+
+      <div class="question-block">
+        <div class="question-text"><span class="question-num">2</span>When working on a project, you tend to:</div>
+        <div class="options-grid cols-1">
+          <label class="option-label"><input type="radio" name="q2" value="S"> Focus on the practical steps and what can realistically be done</label>
+          <label class="option-label"><input type="radio" name="q2" value="N"> Think big picture — ideas, possibilities, and future potential</label>
+          <label class="option-label"><input type="radio" name="q2" value="S"> Rely on past experience and proven methods</label>
+          <label class="option-label"><input type="radio" name="q2" value="N"> Experiment with new approaches even if uncertain</label>
+        </div>
+      </div>
+
+      <div class="question-block">
+        <div class="question-text"><span class="question-num">3</span>When making an important decision, you primarily rely on:</div>
+        <div class="options-grid cols-1">
+          <label class="option-label"><input type="radio" name="q3" value="T"> Logic, facts and objective analysis</label>
+          <label class="option-label"><input type="radio" name="q3" value="F"> How it feels and how it affects the people involved</label>
+          <label class="option-label"><input type="radio" name="q3" value="T"> What makes the most rational sense, even if it's uncomfortable</label>
+          <label class="option-label"><input type="radio" name="q3" value="F"> Your values and what feels genuinely right</label>
+        </div>
+      </div>
+
+      <div class="question-block">
+        <div class="question-text"><span class="question-num">4</span>Your approach to deadlines and plans is:</div>
+        <div class="options-grid cols-1">
+          <label class="option-label"><input type="radio" name="q4" value="J"> I like to plan ahead and stick to a schedule</label>
+          <label class="option-label"><input type="radio" name="q4" value="P"> I prefer to keep things flexible and adapt as I go</label>
+          <label class="option-label"><input type="radio" name="q4" value="J"> I feel uncomfortable leaving things unfinished</label>
+          <label class="option-label"><input type="radio" name="q4" value="P"> I work best under pressure, closer to the deadline</label>
+        </div>
+      </div>
+
+      <div class="question-block">
+        <div class="question-text"><span class="question-num">5</span>In a group setting, you most naturally:</div>
+        <div class="options-grid cols-1">
+          <label class="option-label"><input type="radio" name="q5" value="E"> Speak up often and enjoy being heard</label>
+          <label class="option-label"><input type="radio" name="q5" value="I"> Listen carefully and speak when you have something important to add</label>
+          <label class="option-label"><input type="radio" name="q5" value="E"> Energise the group and keep the conversation going</label>
+          <label class="option-label"><input type="radio" name="q5" value="I"> Prefer one-on-one conversations over group discussions</label>
+        </div>
+      </div>
+
+      <div class="question-block">
+        <div class="question-text"><span class="question-num">6</span>You feel most satisfied after a day when you have:</div>
+        <div class="options-grid cols-1">
+          <label class="option-label"><input type="radio" name="q6" value="S"> Completed a clear list of tasks and got things done</label>
+          <label class="option-label"><input type="radio" name="q6" value="N"> Explored new ideas or had interesting conversations</label>
+          <label class="option-label"><input type="radio" name="q6" value="T"> Solved a complex problem or made a smart decision</label>
+          <label class="option-label"><input type="radio" name="q6" value="F"> Helped someone or contributed to something meaningful</label>
+        </div>
+      </div>
+
+      <div class="question-block">
+        <div class="question-text"><span class="question-num">7</span>When you face a setback, your first instinct is to:</div>
+        <div class="options-grid cols-1">
+          <label class="option-label"><input type="radio" name="q7" value="T"> Analyse what went wrong and fix it logically</label>
+          <label class="option-label"><input type="radio" name="q7" value="F"> Process your feelings and talk to someone you trust</label>
+          <label class="option-label"><input type="radio" name="q7" value="J"> Make a new plan immediately</label>
+          <label class="option-label"><input type="radio" name="q7" value="P"> Give yourself space and deal with it in your own time</label>
+        </div>
+      </div>
+
+      <div class="question-block">
+        <div class="question-text"><span class="question-num">8</span>Your friends would most likely describe you as:</div>
+        <div class="options-grid cols-2">
+          <label class="option-label"><input type="radio" name="q8" value="E"> Outgoing and talkative</label>
+          <label class="option-label"><input type="radio" name="q8" value="I"> Thoughtful and reserved</label>
+          <label class="option-label"><input type="radio" name="q8" value="N"> Creative and imaginative</label>
+          <label class="option-label"><input type="radio" name="q8" value="S"> Practical and reliable</label>
+        </div>
+      </div>
+
+    </div>
+    <div class="nav-row">
+      <button class="btn btn-secondary" onclick="goToSection(0)">← Back</button>
+      <button class="btn btn-primary" onclick="nextSection(1, 8, 1, 2)">Next →</button>
+    </div>
+  </div>
+
+  <!-- ═══ SECTION 2: Aptitude ═══ -->
+  <div class="section-card" id="section-2">
+    <div class="section-header">
+      <div class="section-tag">Section 2 of 5 · Aptitude Style</div>
+      <div class="section-title">Where your natural strengths live</div>
+      <div class="section-desc">Select the option that comes most naturally to you.</div>
+    </div>
+    <div class="section-error" id="err-s2">Please answer all questions before continuing.</div>
+    <div class="questions-wrap">
+
+      <div class="question-block">
+        <div class="question-text"><span class="question-num">9</span>Which type of task do you find easiest and most enjoyable?</div>
+        <div class="options-grid cols-1">
+          <label class="option-label"><input type="radio" name="q9" value="AN"> Analysing data, spotting patterns, solving logic problems</label>
+          <label class="option-label"><input type="radio" name="q9" value="CR"> Creating — writing, designing, imagining new things</label>
+          <label class="option-label"><input type="radio" name="q9" value="SO"> Communicating, persuading, helping or teaching others</label>
+          <label class="option-label"><input type="radio" name="q9" value="OP"> Organising, managing processes, ensuring accuracy</label>
+        </div>
+      </div>
+
+      <div class="question-block">
+        <div class="question-text"><span class="question-num">10</span>When given a complex problem, your first move is to:</div>
+        <div class="options-grid cols-1">
+          <label class="option-label"><input type="radio" name="q10" value="AN"> Break it down into parts and look for a logical pattern</label>
+          <label class="option-label"><input type="radio" name="q10" value="CR"> Sketch, brainstorm or mind-map freely</label>
+          <label class="option-label"><input type="radio" name="q10" value="SO"> Talk it through with others to get perspectives</label>
+          <label class="option-label"><input type="radio" name="q10" value="OP"> List the steps and figure out the most efficient way</label>
+        </div>
+      </div>
+
+      <div class="question-block">
+        <div class="question-text"><span class="question-num">11</span>In your college work, you are best at:</div>
+        <div class="options-grid cols-1">
+          <label class="option-label"><input type="radio" name="q11" value="AN"> Math, science, research, or analytical subjects</label>
+          <label class="option-label"><input type="radio" name="q11" value="CR"> Arts, design, writing, literature or humanities</label>
+          <label class="option-label"><input type="radio" name="q11" value="SO"> Communication, social science, management or languages</label>
+          <label class="option-label"><input type="radio" name="q11" value="OP"> Commerce, accounts, administration or operations subjects</label>
+        </div>
+      </div>
+
+      <div class="question-block">
+        <div class="question-text"><span class="question-num">12</span>If you had to build something, you would most enjoy:</div>
+        <div class="options-grid cols-1">
+          <label class="option-label"><input type="radio" name="q12" value="AN"> A working model or algorithm</label>
+          <label class="option-label"><input type="radio" name="q12" value="CR"> A piece of art, a campaign or a written story</label>
+          <label class="option-label"><input type="radio" name="q12" value="SO"> A community programme or event for people</label>
+          <label class="option-label"><input type="radio" name="q12" value="OP"> A well-organised system, plan or spreadsheet</label>
+        </div>
+      </div>
+
+      <div class="question-block">
+        <div class="question-text"><span class="question-num">13</span>You learn a new skill best by:</div>
+        <div class="options-grid cols-1">
+          <label class="option-label"><input type="radio" name="q13" value="AN"> Studying theory and understanding the logic behind it</label>
+          <label class="option-label"><input type="radio" name="q13" value="CR"> Experimenting and finding your own way</label>
+          <label class="option-label"><input type="radio" name="q13" value="SO"> Watching someone do it and asking questions</label>
+          <label class="option-label"><input type="radio" name="q13" value="OP"> Following a step-by-step guide and practising</label>
+        </div>
+      </div>
+
+      <div class="question-block">
+        <div class="question-text"><span class="question-num">14</span>Rate how much you enjoy working with numbers and data:</div>
+        <div class="scale-wrap">
+          <div class="scale-labels"><span>Not at all</span><span>Very much</span></div>
+          <div class="scale-options">
+            <div class="scale-opt"><input type="radio" name="q14" id="q14-1" value="1"><label for="q14-1">1</label></div>
+            <div class="scale-opt"><input type="radio" name="q14" id="q14-2" value="2"><label for="q14-2">2</label></div>
+            <div class="scale-opt"><input type="radio" name="q14" id="q14-3" value="3"><label for="q14-3">3</label></div>
+            <div class="scale-opt"><input type="radio" name="q14" id="q14-4" value="4"><label for="q14-4">4</label></div>
+            <div class="scale-opt"><input type="radio" name="q14" id="q14-5" value="5"><label for="q14-5">5</label></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="question-block">
+        <div class="question-text"><span class="question-num">15</span>Rate how much you enjoy creative expression (writing, design, art, content):</div>
+        <div class="scale-wrap">
+          <div class="scale-labels"><span>Not at all</span><span>Very much</span></div>
+          <div class="scale-options">
+            <div class="scale-opt"><input type="radio" name="q15" id="q15-1" value="1"><label for="q15-1">1</label></div>
+            <div class="scale-opt"><input type="radio" name="q15" id="q15-2" value="2"><label for="q15-2">2</label></div>
+            <div class="scale-opt"><input type="radio" name="q15" id="q15-3" value="3"><label for="q15-3">3</label></div>
+            <div class="scale-opt"><input type="radio" name="q15" id="q15-4" value="4"><label for="q15-4">4</label></div>
+            <div class="scale-opt"><input type="radio" name="q15" id="q15-5" value="5"><label for="q15-5">5</label></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="question-block">
+        <div class="question-text"><span class="question-num">16</span>Rate how much you enjoy leading or influencing people:</div>
+        <div class="scale-wrap">
+          <div class="scale-labels"><span>Not at all</span><span>Very much</span></div>
+          <div class="scale-options">
+            <div class="scale-opt"><input type="radio" name="q16" id="q16-1" value="1"><label for="q16-1">1</label></div>
+            <div class="scale-opt"><input type="radio" name="q16" id="q16-2" value="2"><label for="q16-2">2</label></div>
+            <div class="scale-opt"><input type="radio" name="q16" id="q16-3" value="3"><label for="q16-3">3</label></div>
+            <div class="scale-opt"><input type="radio" name="q16" id="q16-4" value="4"><label for="q16-4">4</label></div>
+            <div class="scale-opt"><input type="radio" name="q16" id="q16-5" value="5"><label for="q16-5">5</label></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    <div class="nav-row">
+      <button class="btn btn-secondary" onclick="goToSection(1)">← Back</button>
+      <button class="btn btn-primary" onclick="nextSection(2, 8, 2, 3)">Next →</button>
+    </div>
+  </div>
+
+  <!-- ═══ SECTION 3: Learning Style ═══ -->
+  <div class="section-card" id="section-3">
+    <div class="section-header">
+      <div class="section-tag">Section 3 of 5 · Learning Style</div>
+      <div class="section-title">How you absorb and process information</div>
+      <div class="section-desc">Think about real situations where you've had to learn something new.</div>
+    </div>
+    <div class="section-error" id="err-s3">Please answer all questions before continuing.</div>
+    <div class="questions-wrap">
+
+      <div class="question-block">
+        <div class="question-text"><span class="question-num">17</span>When you need to understand a new topic, you prefer to:</div>
+        <div class="options-grid cols-1">
+          <label class="option-label"><input type="radio" name="q17" value="V"> Read books, articles or watch videos</label>
+          <label class="option-label"><input type="radio" name="q17" value="A"> Listen to someone explain it or a podcast</label>
+          <label class="option-label"><input type="radio" name="q17" value="K"> Try it hands-on, figure it out by doing</label>
+          <label class="option-label"><input type="radio" name="q17" value="R"> Take notes, summarise and re-read your notes</label>
+        </div>
+      </div>
+
+      <div class="question-block">
+        <div class="question-text"><span class="question-num">18</span>In a classroom, you concentrate best when:</div>
+        <div class="options-grid cols-1">
+          <label class="option-label"><input type="radio" name="q18" value="V"> There are visuals — slides, diagrams, charts on the board</label>
+          <label class="option-label"><input type="radio" name="q18" value="A"> The teacher explains verbally and tells stories</label>
+          <label class="option-label"><input type="radio" name="q18" value="K"> There are activities, case studies or roleplay</label>
+          <label class="option-label"><input type="radio" name="q18" value="R"> You have a textbook or printed notes to follow</label>
+        </div>
+      </div>
+
+      <div class="question-block">
+        <div class="question-text"><span class="question-num">19</span>You remember information best when you have:</div>
+        <div class="options-grid cols-1">
+          <label class="option-label"><input type="radio" name="q19" value="V"> Seen it in a visual format — colour coding, mind maps, diagrams</label>
+          <label class="option-label"><input type="radio" name="q19" value="A"> Heard it explained or discussed it with someone</label>
+          <label class="option-label"><input type="radio" name="q19" value="K"> Practised it yourself — through projects or examples</label>
+          <label class="option-label"><input type="radio" name="q19" value="R"> Written it down in your own words</label>
+        </div>
+      </div>
+
+      <div class="question-block">
+        <div class="question-text"><span class="question-num">20</span>When you give someone directions, you tend to:</div>
+        <div class="options-grid cols-1">
+          <label class="option-label"><input type="radio" name="q20" value="V"> Draw them a map or show them on Google Maps</label>
+          <label class="option-label"><input type="radio" name="q20" value="A"> Tell them verbally — "turn left at the signal, then right..."</label>
+          <label class="option-label"><input type="radio" name="q20" value="K"> Walk or drive with them to show them</label>
+          <label class="option-label"><input type="radio" name="q20" value="R"> Write down step-by-step instructions</label>
+        </div>
+      </div>
+
+      <div class="question-block">
+        <div class="question-text"><span class="question-num">21</span>When preparing for an exam, you mostly:</div>
+        <div class="options-grid cols-1">
+          <label class="option-label"><input type="radio" name="q21" value="V"> Use flashcards, diagrams, colour-coded notes</label>
+          <label class="option-label"><input type="radio" name="q21" value="A"> Read aloud or explain concepts to yourself or a friend</label>
+          <label class="option-label"><input type="radio" name="q21" value="K"> Solve past papers and practice problems</label>
+          <label class="option-label"><input type="radio" name="q21" value="R"> Re-read notes, chapters and summaries</label>
+        </div>
+      </div>
+
+      <div class="question-block">
+        <div class="question-text"><span class="question-num">22</span>When you are bored in a lecture, you tend to:</div>
+        <div class="options-grid cols-1">
+          <label class="option-label"><input type="radio" name="q22" value="V"> Doodle or draw things in your notebook</label>
+          <label class="option-label"><input type="radio" name="q22" value="A"> Whisper to a classmate or hum in your head</label>
+          <label class="option-label"><input type="radio" name="q22" value="K"> Tap your feet, fidget or want to get up</label>
+          <label class="option-label"><input type="radio" name="q22" value="R"> Read ahead in the textbook or check your notes</label>
+        </div>
+      </div>
+
+      <div class="question-block">
+        <div class="question-text"><span class="question-num">23</span>When assembling something new (furniture, app, device), you:</div>
+        <div class="options-grid cols-1">
+          <label class="option-label"><input type="radio" name="q23" value="V"> Look at the pictures/diagrams in the manual</label>
+          <label class="option-label"><input type="radio" name="q23" value="A"> Watch a YouTube tutorial and listen to instructions</label>
+          <label class="option-label"><input type="radio" name="q23" value="K"> Just start and figure it out as you go</label>
+          <label class="option-label"><input type="radio" name="q23" value="R"> Read the written instructions step by step</label>
+        </div>
+      </div>
+
+      <div class="question-block">
+        <div class="question-text"><span class="question-num">24</span>Your ideal study environment is:</div>
+        <div class="options-grid cols-1">
+          <label class="option-label"><input type="radio" name="q24" value="V"> A neat, clean space with good lighting and a whiteboard or chart</label>
+          <label class="option-label"><input type="radio" name="q24" value="A"> Anywhere — as long as there's background music or ambient noise</label>
+          <label class="option-label"><input type="radio" name="q24" value="K"> A space where you can move around, not sit still for too long</label>
+          <label class="option-label"><input type="radio" name="q24" value="R"> A quiet space with your books and handwritten notes spread out</label>
+        </div>
+      </div>
+
+    </div>
+    <div class="nav-row">
+      <button class="btn btn-secondary" onclick="goToSection(2)">← Back</button>
+      <button class="btn btn-primary" onclick="nextSection(3, 8, 3, 4)">Next →</button>
+    </div>
+  </div>
+
+  <!-- ═══ SECTION 4: Interpersonal Style ═══ -->
+  <div class="section-card" id="section-4">
+    <div class="section-header">
+      <div class="section-tag">Section 4 of 5 · Interpersonal Style</div>
+      <div class="section-title">How you relate to and work with people</div>
+      <div class="section-desc">Think about real interactions with classmates, colleagues and friends.</div>
+    </div>
+    <div class="section-error" id="err-s4">Please answer all questions before continuing.</div>
+    <div class="questions-wrap">
+
+      <div class="question-block">
+        <div class="question-text"><span class="question-num">25</span>In a team project, you naturally take the role of:</div>
+        <div class="options-grid cols-1">
+          <label class="option-label"><input type="radio" name="q25" value="LD"> The leader — setting direction and dividing work</label>
+          <label class="option-label"><input type="radio" name="q25" value="CO"> The coordinator — making sure everyone is aligned</label>
+          <label class="option-label"><input type="radio" name="q25" value="DO"> The doer — putting your head down and executing</label>
+          <label class="option-label"><input type="radio" name="q25" value="CR"> The creative — bringing ideas, design or new approaches</label>
+        </div>
+      </div>
+
+      <div class="question-block">
+        <div class="question-text"><span class="question-num">26</span>When a friend is upset or facing a problem, you typically:</div>
+        <div class="options-grid cols-1">
+          <label class="option-label"><input type="radio" name="q26" value="EM"> Listen carefully and offer emotional support</label>
+          <label class="option-label"><input type="radio" name="q26" value="SO"> Try to help them solve the problem practically</label>
+          <label class="option-label"><input type="radio" name="q26" value="DI"> Give them space and check in later</label>
+          <label class="option-label"><input type="radio" name="q26" value="MO"> Encourage and motivate them to stay positive</label>
+        </div>
+      </div>
+
+      <div class="question-block">
+        <div class="question-text"><span class="question-num">27</span>When there is conflict in a group, you usually:</div>
+        <div class="options-grid cols-1">
+          <label class="option-label"><input type="radio" name="q27" value="LD"> Step in and try to resolve it directly</label>
+          <label class="option-label"><input type="radio" name="q27" value="CO"> Try to find a middle ground everyone can accept</label>
+          <label class="option-label"><input type="radio" name="q27" value="DI"> Stay out of it unless directly asked</label>
+          <label class="option-label"><input type="radio" name="q27" value="EM"> Focus on how people are feeling and address that first</label>
+        </div>
+      </div>
+
+      <div class="question-block">
+        <div class="question-text"><span class="question-num">28</span>How comfortable are you giving feedback or criticism to others?</div>
+        <div class="scale-wrap">
+          <div class="scale-labels"><span>Very uncomfortable</span><span>Very comfortable</span></div>
+          <div class="scale-options">
+            <div class="scale-opt"><input type="radio" name="q28" id="q28-1" value="1"><label for="q28-1">1</label></div>
+            <div class="scale-opt"><input type="radio" name="q28" id="q28-2" value="2"><label for="q28-2">2</label></div>
+            <div class="scale-opt"><input type="radio" name="q28" id="q28-3" value="3"><label for="q28-3">3</label></div>
+            <div class="scale-opt"><input type="radio" name="q28" id="q28-4" value="4"><label for="q28-4">4</label></div>
+            <div class="scale-opt"><input type="radio" name="q28" id="q28-5" value="5"><label for="q28-5">5</label></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="question-block">
+        <div class="question-text"><span class="question-num">29</span>People who know you well would say you are:</div>
+        <div class="options-grid cols-2">
+          <label class="option-label"><input type="radio" name="q29" value="EM"> Empathetic and warm</label>
+          <label class="option-label"><input type="radio" name="q29" value="LD"> Direct and assertive</label>
+          <label class="option-label"><input type="radio" name="q29" value="CO"> Diplomatic and fair</label>
+          <label class="option-label"><input type="radio" name="q29" value="DI"> Independent and self-sufficient</label>
+        </div>
+      </div>
+
+      <div class="question-block">
+        <div class="question-text"><span class="question-num">30</span>When it comes to networking or meeting new professional contacts, you feel:</div>
+        <div class="options-grid cols-1">
+          <label class="option-label"><input type="radio" name="q30" value="LD"> Confident and comfortable — you enjoy it</label>
+          <label class="option-label"><input type="radio" name="q30" value="CO"> Fine once you get started, but need a warm-up</label>
+          <label class="option-label"><input type="radio" name="q30" value="DI"> Prefer to let your work speak for itself</label>
+          <label class="option-label"><input type="radio" name="q30" value="EM"> You focus on building deep connections, not large networks</label>
+        </div>
+      </div>
+
+      <div class="question-block">
+        <div class="question-text"><span class="question-num">31</span>You feel most valued at work or college when:</div>
+        <div class="options-grid cols-1">
+          <label class="option-label"><input type="radio" name="q31" value="LD"> You are trusted to lead or take ownership</label>
+          <label class="option-label"><input type="radio" name="q31" value="CO"> You help a team function smoothly together</label>
+          <label class="option-label"><input type="radio" name="q31" value="EM"> You make someone's experience better</label>
+          <label class="option-label"><input type="radio" name="q31" value="DO"> You complete something difficult independently</label>
+        </div>
+      </div>
+
+      <div class="question-block">
+        <div class="question-text"><span class="question-num">32</span>Rate how much you enjoy mentoring or helping others grow:</div>
+        <div class="scale-wrap">
+          <div class="scale-labels"><span>Not at all</span><span>Very much</span></div>
+          <div class="scale-options">
+            <div class="scale-opt"><input type="radio" name="q32" id="q32-1" value="1"><label for="q32-1">1</label></div>
+            <div class="scale-opt"><input type="radio" name="q32" id="q32-2" value="2"><label for="q32-2">2</label></div>
+            <div class="scale-opt"><input type="radio" name="q32" id="q32-3" value="3"><label for="q32-3">3</label></div>
+            <div class="scale-opt"><input type="radio" name="q32" id="q32-4" value="4"><label for="q32-4">4</label></div>
+            <div class="scale-opt"><input type="radio" name="q32" id="q32-5" value="5"><label for="q32-5">5</label></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    <div class="nav-row">
+      <button class="btn btn-secondary" onclick="goToSection(3)">← Back</button>
+      <button class="btn btn-primary" onclick="nextSection(4, 8, 4, 5)">Next →</button>
+    </div>
+  </div>
+
+  <!-- ═══ SECTION 5: Work Values ═══ -->
+  <div class="section-card" id="section-5">
+    <div class="section-header">
+      <div class="section-tag">Section 5 of 5 · Work Values</div>
+      <div class="section-title">What matters most to you in a career</div>
+      <div class="section-desc">Rate how important each aspect is to you in your future work.</div>
+    </div>
+    <div class="section-error" id="err-s5">Please answer all questions before continuing.</div>
+    <div class="questions-wrap">
+
+      <div class="question-block">
+        <div class="question-text"><span class="question-num">33</span>Financial security and a stable salary is important to me:</div>
+        <div class="scale-wrap">
+          <div class="scale-labels"><span>Not important</span><span>Extremely important</span></div>
+          <div class="scale-options">
+            <div class="scale-opt"><input type="radio" name="q33" id="q33-1" value="1"><label for="q33-1">1</label></div>
+            <div class="scale-opt"><input type="radio" name="q33" id="q33-2" value="2"><label for="q33-2">2</label></div>
+            <div class="scale-opt"><input type="radio" name="q33" id="q33-3" value="3"><label for="q33-3">3</label></div>
+            <div class="scale-opt"><input type="radio" name="q33" id="q33-4" value="4"><label for="q33-4">4</label></div>
+            <div class="scale-opt"><input type="radio" name="q33" id="q33-5" value="5"><label for="q33-5">5</label></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="question-block">
+        <div class="question-text"><span class="question-num">34</span>Having autonomy and freedom to decide how I work matters to me:</div>
+        <div class="scale-wrap">
+          <div class="scale-labels"><span>Not important</span><span>Extremely important</span></div>
+          <div class="scale-options">
+            <div class="scale-opt"><input type="radio" name="q34" id="q34-1" value="1"><label for="q34-1">1</label></div>
+            <div class="scale-opt"><input type="radio" name="q34" id="q34-2" value="2"><label for="q34-2">2</label></div>
+            <div class="scale-opt"><input type="radio" name="q34" id="q34-3" value="3"><label for="q34-3">3</label></div>
+            <div class="scale-opt"><input type="radio" name="q34" id="q34-4" value="4"><label for="q34-4">4</label></div>
+            <div class="scale-opt"><input type="radio" name="q34" id="q34-5" value="5"><label for="q34-5">5</label></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="question-block">
+        <div class="question-text"><span class="question-num">35</span>Making a positive impact on society or people's lives matters to me:</div>
+        <div class="scale-wrap">
+          <div class="scale-labels"><span>Not important</span><span>Extremely important</span></div>
+          <div class="scale-options">
+            <div class="scale-opt"><input type="radio" name="q35" id="q35-1" value="1"><label for="q35-1">1</label></div>
+            <div class="scale-opt"><input type="radio" name="q35" id="q35-2" value="2"><label for="q35-2">2</label></div>
+            <div class="scale-opt"><input type="radio" name="q35" id="q35-3" value="3"><label for="q35-3">3</label></div>
+            <div class="scale-opt"><input type="radio" name="q35" id="q35-4" value="4"><label for="q35-4">4</label></div>
+            <div class="scale-opt"><input type="radio" name="q35" id="q35-5" value="5"><label for="q35-5">5</label></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="question-block">
+        <div class="question-text"><span class="question-num">36</span>Continuous learning and intellectual growth in my career matters to me:</div>
+        <div class="scale-wrap">
+          <div class="scale-labels"><span>Not important</span><span>Extremely important</span></div>
+          <div class="scale-options">
+            <div class="scale-opt"><input type="radio" name="q36" id="q36-1" value="1"><label for="q36-1">1</label></div>
+            <div class="scale-opt"><input type="radio" name="q36" id="q36-2" value="2"><label for="q36-2">2</label></div>
+            <div class="scale-opt"><input type="radio" name="q36" id="q36-3" value="3"><label for="q36-3">3</label></div>
+            <div class="scale-opt"><input type="radio" name="q36" id="q36-4" value="4"><label for="q36-4">4</label></div>
+            <div class="scale-opt"><input type="radio" name="q36" id="q36-5" value="5"><label for="q36-5">5</label></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="question-block">
+        <div class="question-text"><span class="question-num">37</span>Being recognised, respected or having status in my field matters to me:</div>
+        <div class="scale-wrap">
+          <div class="scale-labels"><span>Not important</span><span>Extremely important</span></div>
+          <div class="scale-options">
+            <div class="scale-opt"><input type="radio" name="q37" id="q37-1" value="1"><label for="q37-1">1</label></div>
+            <div class="scale-opt"><input type="radio" name="q37" id="q37-2" value="2"><label for="q37-2">2</label></div>
+            <div class="scale-opt"><input type="radio" name="q37" id="q37-3" value="3"><label for="q37-3">3</label></div>
+            <div class="scale-opt"><input type="radio" name="q37" id="q37-4" value="4"><label for="q37-4">4</label></div>
+            <div class="scale-opt"><input type="radio" name="q37" id="q37-5" value="5"><label for="q37-5">5</label></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="question-block">
+        <div class="question-text"><span class="question-num">38</span>My ideal work environment is:</div>
+        <div class="options-grid cols-1">
+          <label class="option-label"><input type="radio" name="q38" value="ST"> A large, stable organisation with clear hierarchy</label>
+          <label class="option-label"><input type="radio" name="q38" value="EN"> A fast-moving startup or entrepreneurial environment</label>
+          <label class="option-label"><input type="radio" name="q38" value="SC"> A social sector or non-profit working for a cause</label>
+          <label class="option-label"><input type="radio" name="q38" value="CR"> A creative or freelance environment with variety</label>
+        </div>
+      </div>
+
+      <div class="question-block">
+        <div class="question-text"><span class="question-num">39</span>In 10 years, I see myself:</div>
+        <div class="options-grid cols-1">
+          <label class="option-label"><input type="radio" name="q39" value="EN"> Running my own business or independent practice</label>
+          <label class="option-label"><input type="radio" name="q39" value="ST"> In a senior position in an established company</label>
+          <label class="option-label"><input type="radio" name="q39" value="SC"> Leading a programme that creates social change</label>
+          <label class="option-label"><input type="radio" name="q39" value="CR"> Being known as an expert or creative in my field</label>
+        </div>
+      </div>
+
+      <div class="question-block">
+        <div class="question-text"><span class="question-num">40</span>Work-life balance is important to me:</div>
+        <div class="scale-wrap">
+          <div class="scale-labels"><span>Not a priority</span><span>Top priority</span></div>
+          <div class="scale-options">
+            <div class="scale-opt"><input type="radio" name="q40" id="q40-1" value="1"><label for="q40-1">1</label></div>
+            <div class="scale-opt"><input type="radio" name="q40" id="q40-2" value="2"><label for="q40-2">2</label></div>
+            <div class="scale-opt"><input type="radio" name="q40" id="q40-3" value="3"><label for="q40-3">3</label></div>
+            <div class="scale-opt"><input type="radio" name="q40" id="q40-4" value="4"><label for="q40-4">4</label></div>
+            <div class="scale-opt"><input type="radio" name="q40" id="q40-5" value="5"><label for="q40-5">5</label></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    <div class="nav-row">
+      <button class="btn btn-secondary" onclick="goToSection(4)">← Back</button>
+      <button class="btn btn-submit" onclick="submitTest()">Submit Assessment →</button>
+    </div>
+  </div>
+
+</div><!-- /container -->
+
+<!-- Thank you screen -->
+<div id="thankyou-screen">
+  <div class="ty-icon">✓</div>
+  <div class="ty-title">Test submitted successfully!</div>
+  <div class="ty-body">
+    Thank you for completing the Tizzle Career Discovery Assessment.<br>
+    Your responses have been recorded. You will receive your personalised career guidance shortly.
+  </div>
+  <div class="ty-contact">
+    <p>For further guidance, contact</p>
+    <strong>Priyanka Barge — Career Coach</strong>
+    <br>
+    <a class="wa" href="https://wa.me/919067290738" target="_blank">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 00-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      WhatsApp: 9067290738
+    </a>
+  </div>
+</div>
+
+<!-- Submitting overlay -->
+<div id="submitting-overlay">
+  <div class="spinner"></div>
+  <span>Analysing your responses…</span>
+</div>
+
+<script>
+// ─── Config ───────────────────────────────────────────────────
+// Formspree: replace with your real endpoint after signing up at formspree.io
+// e.g. 'https://formspree.io/f/abcd1234'
+const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xaqzjlqd';
+
+// ─── State ────────────────────────────────────────────────────
+let userData = {};
+let currentSection = 0;
+
+// ─── Highlight selected options ───────────────────────────────
+document.addEventListener('change', e => {
+  if (e.target.type === 'radio') {
+    const name = e.target.name;
+    document.querySelectorAll(`input[name="${name}"]`).forEach(r => {
+      r.closest('.option-label') && r.closest('.option-label').classList.remove('selected');
+    });
+    if (e.target.closest('.option-label')) {
+      e.target.closest('.option-label').classList.add('selected');
+    }
+  }
+});
+
+// ─── Navigation ───────────────────────────────────────────────
+function goToSection(n) {
+  document.getElementById('section-' + currentSection).classList.remove('active');
+  document.getElementById('section-' + n).classList.add('active');
+  currentSection = n;
+  updateProgress(n);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function updateProgress(n) {
+  const pct = Math.round((n / 6) * 100);
+  document.getElementById('progress-fill').style.width = pct + '%';
+  document.getElementById('progress-label').textContent =
+    n === 0 ? 'Your details' : (n < 6 ? `Section ${n} of 5` : 'Complete');
+}
+
+// ─── Start test (validate user info) ──────────────────────────
+function startTest() {
+  const name   = document.getElementById('f-name').value.trim();
+  const degree = document.getElementById('f-degree').value.trim();
+  const wa     = document.getElementById('f-wa').value.trim();
+  let ok = true;
+
+  document.getElementById('err-name').style.display   = name   ? 'none' : 'block';
+  document.getElementById('err-degree').style.display = degree ? 'none' : 'block';
+  document.getElementById('err-wa').style.display     = (/^\d{10}$/.test(wa)) ? 'none' : 'block';
+
+  if (!name)   ok = false;
+  if (!degree) ok = false;
+  if (!/^\d{10}$/.test(wa)) ok = false;
+
+  if (ok) {
+    userData = { name, degree, wa };
+    goToSection(1);
+  }
+}
+
+// ─── Next section (validate all Qs) ───────────────────────────
+function nextSection(sectionNum, numQs, fromQ, toSection) {
+  const start = (sectionNum === 1) ? 1 :
+                (sectionNum === 2) ? 9 :
+                (sectionNum === 3) ? 17 :
+                (sectionNum === 4) ? 25 : 33;
+
+  let missing = false;
+  for (let i = start; i < start + numQs; i++) {
+    if (!document.querySelector(`input[name="q${i}"]:checked`)) {
+      missing = true;
+      break;
+    }
+  }
+  const errEl = document.getElementById('err-s' + sectionNum);
+  errEl.style.display = missing ? 'block' : 'none';
+  if (!missing) goToSection(toSection);
+}
+
+// ─── Scoring engine ───────────────────────────────────────────
+function getVal(name) {
+  const el = document.querySelector(`input[name="${name}"]:checked`);
+  return el ? el.value : '';
+}
+
+function scorePersonality() {
+  const dims = { E: 0, I: 0, S: 0, N: 0, T: 0, F: 0, J: 0, P: 0 };
+  ['q1','q2','q3','q4','q5','q6','q7','q8'].forEach(q => {
+    const v = getVal(q);
+    if (dims.hasOwnProperty(v)) dims[v]++;
+  });
+  const EI = dims.E >= dims.I ? 'E' : 'I';
+  const SN = dims.S >= dims.N ? 'S' : 'N';
+  const TF = dims.T >= dims.F ? 'T' : 'F';
+  const JP = dims.J >= dims.P ? 'J' : 'P';
+  return EI + SN + TF + JP;
+}
+
+function scoreAptitude() {
+  const scores = { AN: 0, CR: 0, SO: 0, OP: 0 };
+  ['q9','q10','q11','q12','q13'].forEach(q => {
+    const v = getVal(q);
+    if (scores.hasOwnProperty(v)) scores[v]++;
+  });
+  // Add scale boosts
+  const numScore  = parseInt(getVal('q14') || 3);
+  const crScore   = parseInt(getVal('q15') || 3);
+  const ldScore   = parseInt(getVal('q16') || 3);
+  scores.AN += (numScore >= 4 ? 2 : numScore >= 3 ? 1 : 0);
+  scores.CR += (crScore  >= 4 ? 2 : crScore  >= 3 ? 1 : 0);
+  scores.SO += (ldScore  >= 4 ? 2 : ldScore  >= 3 ? 1 : 0);
+  const top = Object.entries(scores).sort((a,b) => b[1]-a[1]);
+  return top[0][0];
+}
+
+function scoreLearning() {
+  const counts = { V: 0, A: 0, K: 0, R: 0 };
+  ['q17','q18','q19','q20','q21','q22','q23','q24'].forEach(q => {
+    const v = getVal(q);
+    if (counts.hasOwnProperty(v)) counts[v]++;
+  });
+  return Object.entries(counts).sort((a,b) => b[1]-a[1])[0][0];
+}
+
+function scoreInterpersonal() {
+  const counts = { LD: 0, CO: 0, EM: 0, DO: 0, DI: 0, MO: 0, CR: 0 };
+  ['q25','q26','q27','q29','q30','q31'].forEach(q => {
+    const v = getVal(q);
+    if (counts.hasOwnProperty(v)) counts[v]++;
+  });
+  return Object.entries(counts).sort((a,b) => b[1]-a[1])[0][0];
+}
+
+function scoreWorkValues() {
+  const stability   = parseInt(getVal('q33') || 3);
+  const autonomy    = parseInt(getVal('q34') || 3);
+  const impact      = parseInt(getVal('q35') || 3);
+  const growth      = parseInt(getVal('q36') || 3);
+  const recognition = parseInt(getVal('q37') || 3);
+  const env         = getVal('q38');
+  const vision      = getVal('q39');
+  const wlb         = parseInt(getVal('q40') || 3);
+  const vals = { stability, autonomy, impact, growth, recognition };
+  const top = Object.entries(vals).sort((a,b) => b[1]-a[1]);
+  return { primary: top[0][0], secondary: top[1][0], env, vision, wlb };
+}
+
+// ─── Report builder ───────────────────────────────────────────
+const personalityMap = {
+  ESTJ: { name: 'The Executive', desc: 'Organised, decisive, natural leader who values structure and efficiency.' },
+  ENTJ: { name: 'The Commander', desc: 'Bold strategic thinker who drives results and leads with vision.' },
+  ESFJ: { name: 'The Caregiver', desc: 'Warm, cooperative and people-focused, excellent at building relationships.' },
+  ENFJ: { name: 'The Teacher', desc: 'Inspiring communicator who brings out the best in others.' },
+  ESTP: { name: 'The Entrepreneur', desc: 'Action-oriented, adaptable and great at problem-solving on the go.' },
+  ENTP: { name: 'The Debater', desc: 'Quick-witted innovator who enjoys exploring ideas and challenging norms.' },
+  ESFP: { name: 'The Performer', desc: 'Energetic, people-loving and great at creating memorable experiences.' },
+  ENFP: { name: 'The Champion', desc: 'Enthusiastic creative who sees potential everywhere and inspires others.' },
+  ISTJ: { name: 'The Inspector', desc: 'Reliable, detail-oriented and committed to doing things right.' },
+  INTJ: { name: 'The Architect', desc: 'Strategic, independent thinker who turns complex ideas into plans.' },
+  ISFJ: { name: 'The Protector', desc: 'Dedicated and caring, with a strong sense of duty and detail.' },
+  INFJ: { name: 'The Counsellor', desc: 'Insightful, principled and deeply motivated to create positive change.' },
+  ISTP: { name: 'The Craftsperson', desc: 'Analytical problem-solver who excels at practical, hands-on challenges.' },
+  INTP: { name: 'The Thinker', desc: 'Logical, inventive and always curious about how things really work.' },
+  ISFP: { name: 'The Artist', desc: 'Gentle, open-minded and in tune with beauty, harmony and values.' },
+  INFP: { name: 'The Mediator', desc: 'Idealistic and empathetic, driven by a deep desire to help others.' }
+};
+
+const aptitudeMap = {
+  AN: { name: 'Analytical', desc: 'You excel at logical thinking, data, research and systematic problem-solving.' },
+  CR: { name: 'Creative', desc: 'You thrive in expression, design, storytelling and generating original ideas.' },
+  SO: { name: 'Social-Influencing', desc: 'You are naturally strong at communication, people management and leadership.' },
+  OP: { name: 'Operational', desc: 'You excel at execution, organisation, accuracy and process management.' }
+};
+
+const learningMap = {
+  V: { name: 'Visual', desc: 'You learn best through diagrams, charts, colour-coded notes and visual presentations.' },
+  A: { name: 'Auditory', desc: 'You absorb information best when it is spoken — lectures, discussions and podcasts.' },
+  K: { name: 'Kinaesthetic', desc: 'You learn by doing — hands-on projects, practice and real-world application.' },
+  R: { name: 'Reading/Writing', desc: 'You process information best through reading, note-taking and written summaries.' }
+};
+
+const interpersonalMap = {
+  LD: { name: 'Leader', desc: 'You naturally take charge, set direction and motivate others towards goals.' },
+  CO: { name: 'Collaborator', desc: 'You are skilled at building consensus, coordinating teams and keeping the peace.' },
+  EM: { name: 'Empathetic Supporter', desc: 'You create trust and connection through deep listening and genuine care for others.' },
+  DO: { name: 'Independent Executor', desc: 'You are most effective when given autonomy to focus and deliver results independently.' },
+  DI: { name: 'Diplomatic Networker', desc: 'You navigate people and situations with tact and strategic awareness.' },
+  MO: { name: 'Motivator', desc: 'You energise and inspire others, naturally lifting morale and enthusiasm.' },
+  CR: { name: 'Creative Contributor', desc: 'You add unique value to teams through original thinking and fresh perspectives.' }
+};
+
+const workValueLabels = {
+  stability: 'Financial Security',
+  autonomy: 'Autonomy & Freedom',
+  impact: 'Social Impact',
+  growth: 'Learning & Growth',
+  recognition: 'Recognition & Status'
+};
+
+function getRolesByProfile(personality, aptitude, wv) {
+  const p = personality; const a = aptitude;
+  const env = wv.env; const vision = wv.vision;
+
+  const allRoles = {
+    // Analytical
+    AN: [
+      'Business Analyst',
+      'Data Analyst',
+      'Financial Analyst',
+      'Research Associate',
+      'Operations Analyst',
+      'Market Research Analyst',
+      'Credit Analyst',
+      'Quality Assurance Associate',
+      'Supply Chain Analyst',
+      'Product Analyst'
+    ],
+    // Creative
+    CR: [
+      'Content Writer',
+      'Social Media Executive',
+      'Graphic Design Trainee',
+      'Copywriter',
+      'Brand Associate',
+      'UX Research Associate',
+      'Digital Marketing Executive',
+      'Video Content Creator',
+      'Communication Officer',
+      'Advertising Executive'
+    ],
+    // Social-Influencing
+    SO: [
+      'Sales Executive',
+      'HR Trainee',
+      'Business Development Associate',
+      'Customer Success Executive',
+      'Training Coordinator',
+      'Relationship Manager Trainee',
+      'Recruitment Associate',
+      'Corporate Communication Executive',
+      'Account Manager Trainee',
+      'Public Relations Associate'
+    ],
+    // Operational
+    OP: [
+      'Operations Executive',
+      'Administrative Assistant',
+      'Project Coordinator',
+      'Accounts Executive',
+      'Logistics Coordinator',
+      'Compliance Associate',
+      'Procurement Associate',
+      'Office Manager Trainee',
+      'Finance Assistant',
+      'Audit Associate'
+    ]
+  };
+
+  let pool = [...allRoles[a]];
+
+  // Blend in roles based on environment and vision
+  if (env === 'EN' || vision === 'EN') {
+    const entrepreneurialRoles = ['Business Development Associate','Sales Executive','Growth Hacker Intern','Startup Operations Associate'];
+    pool = [...entrepreneurialRoles, ...pool];
+  }
+  if (env === 'SC' || vision === 'SC') {
+    pool = ['Programme Officer Trainee','CSR Associate','NGO Project Coordinator','Social Media for NGO', ...pool];
+  }
+
+  // Personality refinements
+  if ((p.includes('E') && p.includes('J')) || p.includes('NTJ')) {
+    pool = ['Management Trainee', 'Strategy Associate', ...pool];
+  }
+  if (p.includes('F') && (a === 'SO' || a === 'CR')) {
+    pool = ['HR Trainee','Counsellor Trainee','L&D Associate','Welfare Officer Trainee', ...pool];
+  }
+
+  // Deduplicate and return top 5
+  const seen = new Set();
+  const result = [];
+  for (const r of pool) {
+    if (!seen.has(r)) { seen.add(r); result.push(r); }
+    if (result.length === 5) break;
+  }
+  return result;
+}
+
+function buildReportHTML(name, degree, wa, personality, aptitude, learning, interpersonal, wv, roles) {
+  const pt = personalityMap[personality] || { name: personality, desc: 'A unique, multi-dimensional personality.' };
+  const at = aptitudeMap[aptitude];
+  const lt = learningMap[learning];
+  const it = interpersonalMap[interpersonal];
+
+  const rolesHTML = roles.map((r, i) => `
+    <tr>
+      <td style="padding:10px 14px;border-bottom:1px solid #f0eafb;font-weight:600;color:#6c3fc5;">${i+1}</td>
+      <td style="padding:10px 14px;border-bottom:1px solid #f0eafb;font-size:15px;color:#1a1035;">${r}</td>
+    </tr>`).join('');
+
+  return `
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+  body { font-family: 'Segoe UI', Arial, sans-serif; background: #f7f4ff; margin: 0; padding: 0; color: #1a1035; }
+  .wrap { max-width: 640px; margin: 0 auto; background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 32px rgba(108,63,197,0.12); }
+  .top-bar { background: #1a1035; color: #fff; padding: 28px 32px; text-align: center; }
+  .top-bar .eyebrow { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: #f4a832; margin-bottom: 8px; }
+  .top-bar h1 { font-size: 24px; margin: 0 0 6px; }
+  .top-bar p { font-size: 13px; color: rgba(255,255,255,0.6); margin: 0; }
+  .info-strip { display: flex; gap: 0; background: #f3eeff; border-bottom: 1px solid #e5dff5; }
+  .info-item { flex: 1; padding: 14px 18px; border-right: 1px solid #e5dff5; }
+  .info-item:last-child { border-right: none; }
+  .info-label { font-size: 10px; text-transform: uppercase; letter-spacing: 1.2px; color: #9b6ee8; margin-bottom: 3px; }
+  .info-val { font-size: 14px; font-weight: 600; color: #1a1035; }
+  .body-pad { padding: 28px 32px; }
+  .section-head { font-size: 11px; text-transform: uppercase; letter-spacing: 2px; color: #9b6ee8; font-weight: 700; margin-bottom: 6px; margin-top: 28px; }
+  .section-head:first-child { margin-top: 0; }
+  .dim-card { background: #f8f4ff; border-left: 4px solid #6c3fc5; border-radius: 10px; padding: 16px 18px; margin-bottom: 14px; }
+  .dim-card .dim-label { font-size: 12px; color: #9b6ee8; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px; }
+  .dim-card .dim-name { font-size: 18px; font-weight: 700; color: #1a1035; margin-bottom: 6px; }
+  .dim-card .dim-desc { font-size: 14px; color: #4a3f6b; line-height: 1.6; }
+  table { width: 100%; border-collapse: collapse; border-radius: 10px; overflow: hidden; }
+  .roles-table { background: #f8f4ff; border-radius: 10px; overflow: hidden; border: 1px solid #e5dff5; }
+  .values-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+  .value-pill { background: #1a1035; color: #f4a832; padding: 5px 14px; border-radius: 99px; font-size: 12px; font-weight: 600; }
+  .value-pill.secondary { background: #f3eeff; color: #6c3fc5; }
+  .footer { background: #1a1035; padding: 24px 32px; text-align: center; color: rgba(255,255,255,0.5); font-size: 13px; }
+  .footer strong { color: #f4a832; display: block; font-size: 16px; margin-bottom: 4px; }
+  .footer a { color: #9b6ee8; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top-bar">
+    <div class="eyebrow">Tizzle by Priyanka Barge</div>
+    <h1>Career Discovery Report</h1>
+    <p>Psychometric Assessment — ${new Date().toLocaleDateString('en-IN', { day:'numeric', month:'long', year:'numeric' })}</p>
+  </div>
+
+  <div class="info-strip">
+    <div class="info-item"><div class="info-label">Student</div><div class="info-val">${name}</div></div>
+    <div class="info-item"><div class="info-label">Degree</div><div class="info-val">${degree}</div></div>
+    <div class="info-item"><div class="info-label">WhatsApp</div><div class="info-val">${wa}</div></div>
+  </div>
+
+  <div class="body-pad">
+
+    <div class="section-head">Personality Type</div>
+    <div class="dim-card">
+      <div class="dim-label">Type · ${personality}</div>
+      <div class="dim-name">${pt.name}</div>
+      <div class="dim-desc">${pt.desc}</div>
+    </div>
+
+    <div class="section-head">Aptitude Style</div>
+    <div class="dim-card">
+      <div class="dim-label">Primary Aptitude</div>
+      <div class="dim-name">${at.name}</div>
+      <div class="dim-desc">${at.desc}</div>
+    </div>
+
+    <div class="section-head">Learning Style</div>
+    <div class="dim-card">
+      <div class="dim-label">Preferred Style</div>
+      <div class="dim-name">${lt.name} Learner</div>
+      <div class="dim-desc">${lt.desc}</div>
+    </div>
+
+    <div class="section-head">Interpersonal Style</div>
+    <div class="dim-card">
+      <div class="dim-label">How you work with people</div>
+      <div class="dim-name">${it.name}</div>
+      <div class="dim-desc">${it.desc}</div>
+    </div>
+
+    <div class="section-head">Work Values</div>
+    <div class="values-row">
+      <span class="value-pill">★ ${workValueLabels[wv.primary]}</span>
+      <span class="value-pill secondary">${workValueLabels[wv.secondary]}</span>
+    </div>
+    <p style="font-size:13px;color:#7a6e8a;margin-top:8px;line-height:1.6;">
+      ${name} is driven primarily by <strong>${workValueLabels[wv.primary]}</strong> and values <strong>${workValueLabels[wv.secondary]}</strong> — 
+      these should be non-negotiables when evaluating career opportunities.
+      ${wv.wlb >= 4 ? 'Work-life balance is a high priority.' : ''}
+    </p>
+
+    <div class="section-head" style="margin-top:24px;">Recommended Entry-Level Roles</div>
+    <p style="font-size:13px;color:#7a6e8a;margin-bottom:12px;line-height:1.6;">Based on ${name}'s full profile — personality, aptitude, values and interpersonal style — these five roles are the strongest starting point:</p>
+    <div class="roles-table">
+      <table>
+        <tbody>${rolesHTML}</tbody>
+      </table>
+    </div>
+
+    <p style="font-size:13px;color:#7a6e8a;margin-top:20px;line-height:1.6;background:#fff8eb;border-left:3px solid #f4a832;padding:12px 14px;border-radius:8px;">
+      <strong style="color:#1a1035;">Coach's Note:</strong> These results reflect ${name}'s natural tendencies and current preferences. 
+      A 1:1 coaching session with Tizzle can translate these insights into a concrete career roadmap — including how to build the right skills, 
+      target the right companies, and position themselves effectively.
+    </p>
+
+  </div>
+
+  <div class="footer">
+    <strong>Priyanka Barge — Career Coach</strong>
+    Tizzle Career Guidance · Karad, Maharashtra<br>
+    <a href="https://wa.me/919067290738">WhatsApp: 9067290738</a>
+  </div>
+</div>
+</body>
+</html>`;
+}
+
+// ─── Submit ───────────────────────────────────────────────────
+async function submitTest() {
+  // Validate section 5
+  let missing = false;
+  for (let i = 33; i <= 40; i++) {
+    if (!document.querySelector(`input[name="q${i}"]:checked`)) { missing = true; break; }
+  }
+  document.getElementById('err-s5').style.display = missing ? 'block' : 'none';
+  if (missing) return;
+
+  document.getElementById('submitting-overlay').classList.add('show');
+
+  // Score
+  const personality    = scorePersonality();
+  const aptitude       = scoreAptitude();
+  const learning       = scoreLearning();
+  const interpersonal  = scoreInterpersonal();
+  const wv             = scoreWorkValues();
+  const roles          = getRolesByProfile(personality, aptitude, wv);
+
+  // Build plain text summary for Formspree
+  const pt  = personalityMap[personality] || { name: personality };
+  const at  = aptitudeMap[aptitude];
+  const lt  = learningMap[learning];
+  const it  = interpersonalMap[interpersonal];
+  const summary = `
+TIZZLE CAREER ASSESSMENT REPORT
+================================
+Student    : ${userData.name}
+Degree     : ${userData.degree}
+WhatsApp   : ${userData.wa}
+Date       : ${new Date().toLocaleDateString('en-IN')}
+
+PERSONALITY TYPE  : ${personality} — ${pt.name}
+APTITUDE          : ${at.name}
+LEARNING STYLE    : ${lt.name} Learner
+INTERPERSONAL     : ${it.name}
+WORK VALUES       : Primary: ${workValueLabels[wv.primary]} | Secondary: ${workValueLabels[wv.secondary]}
+
+RECOMMENDED ENTRY-LEVEL ROLES:
+${roles.map((r,i) => `  ${i+1}. ${r}`).join('\n')}
+  `.trim();
+
+  try {
+    await fetch(FORMSPREE_ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({
+        _subject:         `Tizzle Assessment — ${userData.name}`,
+        Student_Name:     userData.name,
+        Degree:           userData.degree,
+        WhatsApp:         userData.wa,
+        Personality_Type: `${personality} — ${pt.name}`,
+        Aptitude:         at.name,
+        Learning_Style:   `${lt.name} Learner`,
+        Interpersonal:    it.name,
+        Work_Value_1:     workValueLabels[wv.primary],
+        Work_Value_2:     workValueLabels[wv.secondary],
+        Roles:            roles.join(' | '),
+        Full_Report:      summary
+      })
+    });
+  } catch(e) {
+    console.warn('Formspree error:', e);
+    // Silently fail — still show thank you to student
+  }
+
+  document.getElementById('submitting-overlay').classList.remove('show');
+  document.querySelector('.progress-wrap').style.display = 'none';
+  document.querySelector('.container').style.display = 'none';
+  document.getElementById('thankyou-screen').style.display = 'block';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+
+</script>
+</body>
+</html>
